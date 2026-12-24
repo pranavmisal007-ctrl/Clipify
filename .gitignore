@@ -18,6 +18,7 @@ target/
 *.iws
 *.iml
 *.ipr
+out/
 
 ### NetBeans ###
 /nbproject/private/
@@ -36,4 +37,12 @@ build/
 .env
 .env.*
 application-local.properties
+application-local.yml
+application-local.yaml
 *.mmdb
+
+### Logs & OS ###
+logs/
+*.log
+.DS_Store
+Thumbs.db
