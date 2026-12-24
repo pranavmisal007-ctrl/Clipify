@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local Secrets & Databases ###
+.env
+.env.*
+application-local.properties
+*.mmdb
