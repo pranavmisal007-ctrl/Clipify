@@ -32,7 +32,7 @@ import java.util.Set;
 public class Url {
 
     @Id
-    private long urlId;
+    private Long urlId;
 
     @Column(nullable=false,columnDefinition="TEXT")
     private String longUrl;
