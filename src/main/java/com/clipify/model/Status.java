@@ -1,5 +1,6 @@
 package com.clipify.model;
 
 public enum Status {
-    ACTIVE
+    ACTIVE,
+    EXPIRED
 }
