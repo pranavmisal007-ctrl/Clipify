@@ -8,6 +8,7 @@ import com.clipify.service.UrlService;
 import com.clipify.service.UserDetailsImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -22,6 +23,9 @@ import java.net.URI;
 @RestController
 public class UrlController {
     private UrlService urlService;
+
+    @Value("${app.backend.url:http://localhost:8080}")
+    private String backendUrl;
 
     @Autowired
     public void setUrlService(UrlService urlService) {
@@ -48,11 +52,13 @@ public class UrlController {
         User user = userDetails != null ? userDetails.getUser() : null;
         String shortUrl = urlService.shortenUrl(shortenUrlRequest.getUrl(), shortenUrlRequest.getValidTime(), user);
 
+        String baseUrl = backendUrl.endsWith("/") ? backendUrl.substring(0, backendUrl.length() - 1) : backendUrl;
+
         if (user != null && user.getPro() != null && user.getPro().getSubdomainName() != null) {
-            String finalShortUrl = "http://localhost:8080/" + user.getPro().getSubdomainName() + "/" + shortUrl;
+            String finalShortUrl = baseUrl + "/" + user.getPro().getSubdomainName() + "/" + shortUrl;
             return ResponseEntity.status(HttpStatus.CREATED).body(finalShortUrl);
         }
-        String finalShortUrl = "http://localhost:8080/" + shortUrl;
+        String finalShortUrl = baseUrl + "/" + shortUrl;
         return ResponseEntity.status(HttpStatus.CREATED).body(finalShortUrl);
     }
 
